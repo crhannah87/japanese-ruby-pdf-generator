@@ -18,15 +18,21 @@
 
 PDF 生成には Microsoft Edge が必要です。Edge がインストールされていない環境では PDF を生成できません。
 
-## exe 版の使い方
+## ダウンロードと使い方
 
-配布用ファイルは以下です。
+このリポジトリでは、用途に応じて 2 種類の zip ファイルを利用できます。
 
-```text
-dist/JapaneseRubyPdfGenerator.zip
-```
+### 1. exe 版を使う場合
 
-使用手順:
+Python 環境を用意せずにアプリを使いたい場合は、exe 版をダウンロードしてください。
+
+ダウンロード方法:
+
+1. GitHub 画面右側、または上部メニューから [**Releases**](https://github.com/crhannah87/japanese-ruby-pdf-generator/releases) をクリックします。
+2. 最新の Release を開きます。
+3. Assets から [**JapaneseRubyPdfGenerator.zip**](https://github.com/crhannah87/japanese-ruby-pdf-generator/releases/download/v1.0/JapaneseRubyPdfGenerator.zip) をダウンロードします。
+
+使用方法:
 
 1. `JapaneseRubyPdfGenerator.zip` を解凍します。
 2. 解凍後のフォルダを開きます。
@@ -35,21 +41,46 @@ dist/JapaneseRubyPdfGenerator.zip
 5. 必要に応じて文字サイズ、行間、余白を調整します。
 6. `生成 PDF` を押します。
 
-注意: `JapaneseRubyPdfGenerator.exe` だけを別の場所へ移動しないでください。`_internal` フォルダ内のライブラリや辞書データも必要です。配布する場合は zip ファイル全体を渡してください。
+説明:
 
-## ソースコードから実行する方法
+- exe 版は通常利用者向けです。
+- Python をインストールしなくても起動できます。
+- `JapaneseRubyPdfGenerator.exe` だけを別の場所へ移動しないでください。`_internal` フォルダ内のライブラリや辞書データも必要です。
+- PDF 生成には Microsoft Edge が必要です。
 
-依存パッケージをインストールします。
+### 2. ソースコードを使う場合
+
+プログラムを確認・修正・再ビルドしたい場合は、ソースコードをダウンロードしてください。
+
+ダウンロード方法:
+
+1. リポジトリ画面上部の緑色の **Code** ボタンをクリックします。
+2. **Download ZIP** をクリックしてコード一式をダウンロードします。
+
+または、Release ページの [**Source code (zip)**](https://github.com/crhannah87/japanese-ruby-pdf-generator/archive/refs/tags/v1.0.zip) からもダウンロードできます。
+
+使用方法:
+
+1. ダウンロードした zip ファイルを解凍します。
+2. 解凍したフォルダを PowerShell で開きます。
+3. 依存パッケージをインストールします。
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-アプリを起動します。
+4. アプリを起動します。
 
 ```powershell
 python app.py
 ```
+
+説明:
+
+- ソースコード版は開発者向けです。
+- Python 3.12 以上が必要です。
+- ふりがな生成には `fugashi` と `unidic-lite` を使用します。
+- exe を再作成したい場合は、下記の「exe の再ビルド方法」を参照してください。
 
 ## PDF の生成について
 
